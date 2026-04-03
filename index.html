@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>採用情報 | 株式会社Canvi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #FF6B35;
+      --orange-light: #FF8C5E;
+      --orange-pale: #FFF3EE;
+      --yellow: #FFB830;
+      --dark: #1A1A2E;
+      --gray: #6B7280;
+      --gray-light: #F3F4F6;
+      --white: #FFFFFF;
+      --radius: 16px;
+      --shadow: 0 4px 24px rgba(255, 107, 53, 0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--orange);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--dark); }
+
+    .header-cta {
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .header-cta:hover { background: var(--orange-light); transform: translateY(-1px); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #FFF8F4 0%, #FFF3EE 50%, #FFEDE3 100%);
+      display: flex;
+      align-items: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,107,53,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,184,48,0.10) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+
+    .hero h1 .highlight {
+      color: var(--orange);
+      position: relative;
+    }
+
+    .hero h1 .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 0; right: 0;
+      height: 8px;
+      background: var(--yellow);
+      opacity: 0.35;
+      z-index: -1;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--gray);
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 6px 20px rgba(255,107,53,0.35);
+      display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(255,107,53,0.45); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--orange);
+      border: 2px solid var(--orange);
+      padding: 14px 34px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { background: var(--orange-pale); transform: translateY(-2px); }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.2s;
+    }
+    .stat-card:hover { transform: translateY(-3px); }
+
+    .stat-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.orange { background: var(--orange-pale); }
+    .stat-icon.yellow { background: #FFFBEA; }
+    .stat-icon.green  { background: #ECFDF5; }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+    }
+    .stat-label { font-size: 13px; color: var(--gray); margin-top: 2px; }
+
+    /* ===== SECTION BASE ===== */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--orange-pale);
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .section-title {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 900;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--gray);
+      max-width: 600px;
+      line-height: 1.8;
+    }
+
+    .section-head { margin-bottom: 48px; }
+
+    /* ===== APPEAL ===== */
+    .appeal { background: var(--white); }
+
+    .appeal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .appeal-card {
+      background: var(--white);
+      border: 2px solid #F0F0F0;
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .appeal-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--orange), var(--yellow));
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .appeal-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .appeal-card:hover::before { opacity: 1; }
+
+    .appeal-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .appeal-icon { font-size: 40px; margin-bottom: 16px; }
+
+    .appeal-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .appeal-card p { font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+    /* ===== JOB ===== */
+    .job { background: var(--gray-light); }
+
+    .job-table {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .job-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      border-bottom: 1px solid #F0F0F0;
+    }
+    .job-row:last-child { border-bottom: none; }
+
+    .job-key {
+      background: var(--orange-pale);
+      padding: 20px 24px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--orange);
+      display: flex;
+      align-items: center;
+    }
+
+    .job-val {
+      padding: 20px 24px;
+      font-size: 14px;
+      color: var(--dark);
+      line-height: 1.7;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--orange-pale);
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+      margin: 2px 4px 2px 0;
+    }
+
+    /* ===== INCOME ===== */
+    .income { background: linear-gradient(135deg, var(--dark) 0%, #2D2D4E 100%); color: var(--white); }
+
+    .income .section-title { color: var(--white); }
+    .income .section-desc { color: rgba(255,255,255,0.7); }
+    .income .section-tag { background: rgba(255,107,53,0.2); color: var(--orange-light); }
+
+    .income-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .income-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .income-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .income-amount {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--yellow);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .income-amount span { font-size: 18px; }
+
+    .income-note {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .income-bar-wrap {
+      margin-top: 48px;
+    }
+
+    .income-bar-title {
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 16px;
+    }
+
+    .income-bar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .income-bar-name {
+      width: 80px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.8);
+      flex-shrink: 0;
+    }
+
+    .income-bar-bg {
+      flex: 1;
+      height: 28px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+
+    .income-bar-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--orange), var(--yellow));
+      display: flex;
+      align-items: center;
+      padding-right: 12px;
+      justify-content: flex-end;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--dark);
+      transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
+      width: 0;
+    }
+
+    /* ===== FLOW ===== */
+    .flow { background: var(--white); }
+
+    .flow-steps {
+      display: flex;
+      gap: 0;
+      position: relative;
+    }
+
+    .flow-steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 40px;
+      right: 40px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--orange), var(--yellow));
+    }
+
+    .flow-step {
+      flex: 1;
+      text-align: center;
+      padding: 0 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .flow-circle {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 16px;
+    }
+
+    .flow-step-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .flow-step h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .flow-step p {
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    /* ===== VOICE ===== */
+    .voice { background: var(--orange-pale); }
+
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .voice-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(255,107,53,0.08);
+    }
+
+    .voice-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .voice-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .voice-avatar.a { background: #FFE4DC; }
+    .voice-avatar.b { background: #DCF0FF; }
+    .voice-avatar.c { background: #DCFFE4; }
+
+    .voice-name { font-weight: 700; font-size: 15px; }
+    .voice-meta { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+    .voice-quote {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #444;
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .voice-quote::before {
+      content: '"';
+      position: absolute;
+      left: 0; top: -2px;
+      font-size: 24px;
+      color: var(--orange);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    /* ===== ENTRY FORM ===== */
+    .entry { background: var(--white); }
+
+    .form-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 2px solid #F0F0F0;
+      border-radius: 24px;
+      padding: 48px 40px;
+      box-shadow: 0 8px 40px rgba(255,107,53,0.10);
+    }
+
+    .form-title {
+      font-size: 22px;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .form-sub {
+      text-align: center;
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 32px;
+    }
+
+    .form-row {
+      margin-bottom: 20px;
+    }
+
+    .form-row label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .form-row label .req {
+      color: var(--orange);
+      margin-left: 4px;
+      font-size: 11px;
+    }
+
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      width: 100%;
+      border: 2px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255,107,53,0.12);
+    }
+
+    .form-row textarea { min-height: 100px; resize: vertical; }
+
+    .form-note {
+      font-size: 12px;
+      color: var(--gray);
+      margin-top: 6px;
+    }
+
+    .privacy-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 24px 0;
+    }
+
+    .privacy-check input[type="checkbox"] {
+      width: 18px; height: 18px;
+      accent-color: var(--orange);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .privacy-check label {
+      font-size: 13px;
+      color: var(--gray);
+      cursor: pointer;
+    }
+
+    .privacy-check a { color: var(--orange); text-decoration: underline; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      padding: 18px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 6px 20px rgba(255,107,53,0.35);
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    .form-submit:hover {
+      background: var(--orange-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(255,107,53,0.45);
+    }
+
+    /* Success message */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 40px 0;
+    }
+    .success-msg .check-icon { font-size: 56px; margin-bottom: 16px; }
+    .success-msg h3 { font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+    .success-msg p { color: var(--gray); font-size: 14px; }
+
+    /* ===== FAQ ===== */
+    .faq { background: var(--gray-light); }
+
+    .faq-list { max-width: 800px; margin: 0 auto; }
+
+    .faq-item {
+      background: var(--white);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--dark);
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    .faq-icon {
+      width: 28px; height: 28px;
+      background: var(--orange);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .faq-arrow {
+      margin-left: auto;
+      font-size: 18px;
+      color: var(--orange);
+      transition: transform 0.25s;
+    }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-a { max-height: 200px; }
+
+    .faq-a-inner {
+      padding: 0 24px 20px 66px;
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.8;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.6);
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .footer-logo span { color: var(--orange); }
+
+    footer p { font-size: 13px; margin-bottom: 8px; }
+    footer .copy { font-size: 12px; margin-top: 24px; color: rgba(255,255,255,0.3); }
+
+    /* ===== FLOATING CTA ===== */
+    .floating-cta {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      z-index: 99;
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      padding: 16px 28px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 8px 28px rgba(255,107,53,0.45);
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      animation: bounce 2.5s infinite;
+    }
+    .floating-cta:hover { transform: translateY(-3px) scale(1.03); }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ===== FADE IN ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      header { padding: 12px 16px; }
+      .logo { font-size: 15px; }
+      .header-cta { font-size: 12px; padding: 8px 16px; }
+
+      .hero { padding: 100px 20px 60px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+      .hero-visual { display: none; }
+
+      .appeal-grid { grid-template-columns: 1fr; }
+      .income-grid { grid-template-columns: 1fr; }
+      .voice-grid { grid-template-columns: 1fr; }
+
+      .flow-steps { flex-direction: column; gap: 16px; }
+      .flow-steps::before { display: none; }
+      .flow-step { display: flex; align-items: flex-start; gap: 16px; text-align: left; }
+      .flow-circle { width: 56px; height: 56px; font-size: 20px; flex-shrink: 0; margin: 0; }
+
+      .job-row { grid-template-columns: 1fr; }
+      .job-key { border-bottom: 1px solid #F0F0F0; padding: 14px 16px; }
+      .job-val { padding: 14px 16px; }
+
+      .form-wrap { padding: 32px 20px; }
+
+      .floating-cta { padding: 14px 20px; font-size: 14px; right: 16px; bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Sales<span>Partners</span></div>
+  <a href="#entry" class="header-cta">今すぐ応募する</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content fade-in">
+      <div class="hero-badge">RECRUITING 2025</div>
+      <h1>
+        「稼ぐ」を<br>
+        本気で目指す人へ。<br>
+        <span class="highlight">未経験</span>でも<br>
+        月収50万円は夢じゃない。
+      </h1>
+      <p class="hero-sub">
+        営業代行のプロ集団として、多くのクライアントの売上拡大を支えてきた私たち。<br>
+        あなたの頑張りを正直に評価する環境で、キャリアをスタートしませんか？
+      </p>
+      <div class="hero-cta-group">
+        <a href="#entry" class="btn-primary">無料でエントリーする</a>
+        <a href="#job" class="btn-secondary">仕事内容を見る</a>
+      </div>
+    </div>
+
+    <div class="hero-visual fade-in">
+      <div class="stat-card">
+        <div class="stat-icon orange">💰</div>
+        <div>
+          <div class="stat-num">50万円+</div>
+          <div class="stat-label">トップ社員の月収実績</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon yellow">📈</div>
+        <div>
+          <div class="stat-num">未経験OK</div>
+          <div class="stat-label">入社3ヶ月で独り立ちできる研修制度</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">🏠</div>
+        <div>
+          <div class="stat-num">フレックス可</div>
+          <div class="stat-label">週3リモートワーク対応</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPEAL -->
+<section class="appeal" id="appeal">
+  <div class="section-inner">
+    <div class="section-head fade-in">
+      <div class="section-tag">WHY US</div>
+      <h2 class="section-title">Canviを<br>選ぶ3つの理由</h2>
+      <p class="section-desc">私たちが自信を持ってお伝えできるポイントです。</p>
+    </div>
+
+    <div class="appeal-grid">
+      <div class="appeal-card fade-in">
+        <div class="appeal-num">REASON 01</div>
+        <div class="appeal-icon">💸</div>
+        <h3>頑張りが<br>そのまま給与になる</h3>
+        <p>固定給+インセンティブ制度で、成果次第で青天井。「頑張ってもどうせ変わらない」はここにはありません。平均月収は同業他社の1.3倍。</p>
+      </div>
+      <div class="appeal-card fade-in">
+        <div class="appeal-num">REASON 02</div>
+        <div class="appeal-icon">🎓</div>
+        <h3>ゼロからでも<br>必ず育てます</h3>
+        <p>入社後3ヶ月は専属トレーナーが完全サポート。ロールプレイング研修から同行OJT、1on1コーチングまで充実のプログラムを用意しています。</p>
+      </div>
+      <div class="appeal-card fade-in">
+        <div class="appeal-num">REASON 03</div>
+        <div class="appeal-icon">🌱</div>
+        <h3>20代がメインで<br>活躍する職場</h3>
+        <p>平均年齢は28歳。若手でも実力次第でチームリーダー・マネージャーへ。年功序列ではなく、本人の意欲と成果でキャリアが決まります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INCOME -->
+<section class="income" id="income">
+  <div class="section-inner">
+    <div class="section-head fade-in">
+      <div class="section-tag">INCOME</div>
+      <h2 class="section-title">リアルな収入例</h2>
+      <p class="section-desc" style="color:rgba(255,255,255,0.7)">実際の社員の収入データをもとにした参考値です。</p>
+    </div>
+
+    <div class="income-grid fade-in">
+      <div class="income-card">
+        <div class="income-label">入社1年目（平均）</div>
+        <div class="income-amount"><span>月</span>28万円</div>
+        <div class="income-note">固定22万 + インセンティブ平均6万</div>
+      </div>
+      <div class="income-card">
+        <div class="income-label">入社2〜3年目（平均）</div>
+        <div class="income-amount"><span>月</span>38万円</div>
+        <div class="income-note">固定25万 + インセンティブ平均13万</div>
+      </div>
+      <div class="income-card">
+        <div class="income-label">トップパフォーマー</div>
+        <div class="income-amount"><span>月</span>55万円</div>
+        <div class="income-note">固定 + インセンティブ30万超も</div>
+      </div>
+    </div>
+
+    <div class="income-bar-wrap fade-in">
+      <p class="income-bar-title">収入達成者の割合（目標に対する達成率）</p>
+      <div class="income-bar-item">
+        <span class="income-bar-name">100%以上</span>
+        <div class="income-bar-bg">
+          <div class="income-bar-fill" data-width="68%">68%</div>
+        </div>
+      </div>
+      <div class="income-bar-item">
+        <span class="income-bar-name">80〜99%</span>
+        <div class="income-bar-bg">
+          <div class="income-bar-fill" data-width="22%">22%</div>
+        </div>
+      </div>
+      <div class="income-bar-item">
+        <span class="income-bar-name">80%未満</span>
+        <div class="income-bar-bg">
+          <div class="income-bar-fill" data-width="10%">10%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOB DETAIL -->
+<section class="job" id="job">
+  <div class="section-inner">
+    <div class="section-head fade-in">
+      <div class="section-tag">JOB DETAIL</div>
+      <h2 class="section-title">募集要項</h2>
+    </div>
+
+    <div class="job-table fade-in">
+      <div class="job-row">
+        <div class="job-key">職種</div>
+        <div class="job-val">インサイドセールス（営業代行）<br>
+          <span class="tag">未経験OK</span>
+          <span class="tag">第二新卒歓迎</span>
+        </div>
+      </div>
+      <div class="job-row">
+        <div class="job-key">仕事内容</div>
+        <div class="job-val">
+          クライアント企業の商品・サービスの見込み顧客へのアプローチを担当。<br>
+          電話・メール・SNSなどを活用して商談機会を創出し、クライアントの売上拡大を支援します。
+        </div>
+      </div>
+      <div class="job-row">
+        <div class="job-key">給与</div>
+        <div class="job-val">
+          月給 220,000円〜（固定）+ インセンティブ<br>
+          <small style="color:var(--gray)">※試用期間3ヶ月：月給200,000円</small>
+        </div>
+      </div>
+      <div class="job-row">
+        <div class="job-key">勤務地</div>
+        <div class="job-val">東京都渋谷区（リモートワーク週3日可）</div>
+      </div>
+      <div class="job-row">
+        <div class="job-key">勤務時間</div>
+        <div class="job-val">フレックスタイム制（コアタイム 10:00〜15:00）<br>標準労働時間：8時間</div>
+      </div>
+      <div class="job-row">
+        <div class="job-key">休日・休暇</div>
+        <div class="job-val">完全週休2日制（土日祝）／年間休日125日<br>有給休暇・慶弔休暇・育児休暇など</div>
+      </div>
+      <div class="job-row">
+        <div class="job-key">福利厚生</div>
+        <div class="job-val">
+          <span class="tag">社会保険完備</span>
+          <span class="tag">交通費全額支給</span>
+          <span class="tag">書籍購入補助</span>
+          <span class="tag">PC貸与</span>
+          <span class="tag">健康診断</span>
+        </div>
+      </div>
+      <div class="job-row">
+        <div class="job-key">応募資格</div>
+        <div class="job-val">
+          不問（高校卒業以上）<br>
+          <small style="color:var(--gray)">※コミュニケーションが好きな方・前向きに取り組める方を歓迎します</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="flow" id="flow">
+  <div class="section-inner">
+    <div class="section-head fade-in" style="text-align:center">
+      <div class="section-tag">FLOW</div>
+      <h2 class="section-title">選考の流れ</h2>
+    </div>
+
+    <div class="flow-steps fade-in">
+      <div class="flow-step">
+        <div class="flow-circle">📝</div>
+        <p class="flow-step-num">STEP 01</p>
+        <h4>エントリー</h4>
+        <p>フォームから<br>お気軽に応募</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-circle">📞</div>
+        <p class="flow-step-num">STEP 02</p>
+        <h4>書類選考</h4>
+        <p>2〜3営業日で<br>ご連絡します</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-circle">💬</div>
+        <p class="flow-step-num">STEP 03</p>
+        <h4>一次面接</h4>
+        <p>オンライン面接<br>（30〜45分）</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-circle">🤝</div>
+        <p class="flow-step-num">STEP 04</p>
+        <h4>最終面接</h4>
+        <p>代表との面談<br>（オフライン/オンライン）</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-circle">🎉</div>
+        <p class="flow-step-num">STEP 05</p>
+        <h4>内定・入社</h4>
+        <p>内定から入社まで<br>丁寧にサポート</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICE -->
+<section class="voice" id="voice">
+  <div class="section-inner">
+    <div class="section-head fade-in">
+      <div class="section-tag">VOICE</div>
+      <h2 class="section-title">社員の声</h2>
+      <p class="section-desc">実際に働いているメンバーに聞きました。</p>
+    </div>
+
+    <div class="voice-grid">
+      <div class="voice-card fade-in">
+        <div class="voice-header">
+          <div class="voice-avatar a">😊</div>
+          <div>
+            <div class="voice-name">田中 さやか</div>
+            <div class="voice-meta">入社2年目 / 前職：アパレル販売</div>
+          </div>
+        </div>
+        <p class="voice-quote">
+          接客の経験はあったけど「営業」は未経験。でも入社後は先輩が丁寧に教えてくれて、3ヶ月後には一人で商談をこなせるようになりました。今では月に15〜20万円のインセンティブをもらっています！
+        </p>
+      </div>
+
+      <div class="voice-card fade-in">
+        <div class="voice-header">
+          <div class="voice-avatar b">😄</div>
+          <div>
+            <div class="voice-name">鈴木 けんた</div>
+            <div class="voice-meta">入社3年目 / チームリーダー</div>
+          </div>
+        </div>
+        <p class="voice-quote">
+          大学卒業後すぐに入社しました。若いうちから責任のある仕事を任せてもらえる環境が最高です。年功序列がなく、実力次第で昇進できるのでモチベーションが上がります。
+        </p>
+      </div>
+
+      <div class="voice-card fade-in">
+        <div class="voice-header">
+          <div class="voice-avatar c">🙂</div>
+          <div>
+            <div class="voice-name">山田 みき</div>
+            <div class="voice-meta">入社1年目 / 前職：飲食業</div>
+          </div>
+        </div>
+        <p class="voice-quote">
+          フレックス制とリモートワークのおかげで、子育てと仕事を両立できています。会社全体に「助け合い文化」があるので、困ったことがあってもすぐ相談できる雰囲気が好きです。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="section-inner">
+    <div class="section-head fade-in" style="text-align:center">
+      <div class="section-tag">FAQ</div>
+      <h2 class="section-title">よくある質問</h2>
+    </div>
+
+    <div class="faq-list fade-in">
+      <div class="faq-item">
+        <button class="faq-q">
+          <span class="faq-icon">Q</span>
+          営業経験がまったくありませんが大丈夫ですか？
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">もちろん大丈夫です。入社者の約60%が営業未経験です。入社後3ヶ月の研修でしっかり基礎から学べるので、安心してご応募ください。</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span class="faq-icon">Q</span>
+          インセンティブはいつから支給されますか？
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">試用期間（3ヶ月）終了後から、成果に応じたインセンティブが支給されます。試用期間中も固定給は変わらずお支払いします。</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span class="faq-icon">Q</span>
+          リモートワークはどのくらいできますか？
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">研修期間（入社後3ヶ月）はご出社をお願いしています。その後は週3日程度のリモートワークが可能です。業務の状況に応じて相談可能です。</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span class="faq-icon">Q</span>
+          第二新卒でも問題ありませんか？
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">歓迎しています！第二新卒の方は、社会人としての基礎を持ちながら新しいことへの吸収力もあり、活躍されている方が多いです。前職の経験を活かしながら成長できます。</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span class="faq-icon">Q</span>
+          選考はどのくらいの期間かかりますか？
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">エントリーから内定まで、最短で1〜2週間を目安としています。お急ぎの方はエントリーフォームの備考欄にご記入ください。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTRY FORM -->
+<section class="entry" id="entry">
+  <div class="section-inner">
+    <div class="section-head fade-in" style="text-align:center">
+      <div class="section-tag">ENTRY</div>
+      <h2 class="section-title">まずは気軽にエントリー</h2>
+      <p class="section-desc" style="margin:0 auto">入力は3分程度。気になったらすぐ応募できます。<br>書類選考の結果は2〜3営業日以内にご連絡します。</p>
+    </div>
+
+    <div class="form-wrap fade-in">
+      <div id="form-content">
+        <h3 class="form-title">エントリーフォーム</h3>
+        <p class="form-sub">すべての項目を入力してください</p>
+
+        <form id="entry-form" novalidate>
+          <div class="form-row">
+            <label>お名前 <span class="req">必須</span></label>
+            <input type="text" name="name" placeholder="例：山田 太郎" required />
+          </div>
+          <div class="form-row">
+            <label>メールアドレス <span class="req">必須</span></label>
+            <input type="email" name="email" placeholder="例：taro@example.com" required />
+          </div>
+          <div class="form-row">
+            <label>電話番号 <span class="req">必須</span></label>
+            <input type="tel" name="tel" placeholder="例：09012345678" required />
+          </div>
+          <div class="form-row">
+            <label>現在の状況 <span class="req">必須</span></label>
+            <select name="status" required>
+              <option value="">選択してください</option>
+              <option value="employed">在職中</option>
+              <option value="unemployed">離職中</option>
+              <option value="new-grad">新卒（2025年3月卒）</option>
+              <option value="student">在学中</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>営業経験</label>
+            <select name="experience">
+              <option value="">選択してください</option>
+              <option value="none">なし（未経験）</option>
+              <option value="less1">1年未満</option>
+              <option value="1to3">1〜3年</option>
+              <option value="over3">3年以上</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>志望動機・一言メッセージ</label>
+            <textarea name="message" placeholder="どんな動機でも歓迎です。お気軽にご記入ください。"></textarea>
+          </div>
+
+          <div class="privacy-check">
+            <input type="checkbox" id="privacy" name="privacy" required />
+            <label for="privacy">
+              <a href="#" onclick="return false;">プライバシーポリシー</a>に同意する
+            </label>
+          </div>
+
+          <button type="submit" class="form-submit">エントリーする →</button>
+        </form>
+      </div>
+
+      <div class="success-msg" id="success-msg">
+        <div class="check-icon">✅</div>
+        <h3>エントリーありがとうございます！</h3>
+        <p>2〜3営業日以内に担当者よりご連絡いたします。<br>しばらくお待ちください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">株式会社Canvi</div>
+  <p>〒160-0023</br>東京都新宿区西新宿５丁目８－２惠徳ビル</p>
+  <p>採用担当：recruit@canvi.co.jp</p>
+  <p class="copy">© 2025 Canvi Inc. All rights reserved.</p>
+</footer>
+
+<!-- FLOATING CTA -->
+<a href="#entry" class="floating-cta">
+  <span>✏️</span> 今すぐエントリー
+</a>
+
+<script>
+  // Intersection Observer for fade-in
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, entry.target.dataset.delay || 0);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  fadeEls.forEach((el, i) => {
+    el.dataset.delay = (i % 3) * 100;
+    observer.observe(el);
+  });
+
+  // Income bar animation
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.income-bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width;
+        });
+        barObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  const barWrap = document.querySelector('.income-bar-wrap');
+  if (barWrap) barObserver.observe(barWrap);
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+// Form submission (GAS連携版)
+  document.getElementById('entry-form').addEventListener('submit', (e) => {
+    e.preventDefault(); // デフォルトの送信挙動を止める
+    
+    const form = e.target;
+    const submitBtn = form.querySelector('.form-submit');
+    
+    // バリデーション（入力チェック）
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const tel = form.tel.value.trim();
+    const status = form.status.value;
+    const privacy = form.privacy.checked;
+
+    if (!name || !email || !tel || !status || !privacy) {
+      alert('必須項目をすべて入力し、プライバシーポリシーに同意してください。');
+      return;
+    }
+
+    // 送信中表示に切り替え（二重送信防止）
+    submitBtn.disabled = true;
+    submitBtn.textContent = '送信中...';
+
+    // GASのウェブアプリURL
+    const gasUrl = "https://script.google.com/macros/s/AKfycbxHeGBoywIWcwirVa7sZGtEhRsiI0R4T_MPk6__Hqk_Aryy8gnQJwhCWiyOLduw91QRRw/exec";
+    // データの整形
+    const formData = new FormData(form);
+    const params = new URLSearchParams(formData);
+
+    // GASへ送信
+    fetch(gasUrl, {
+      method: 'POST',
+      body: params,
+      mode: 'no-cors' // GAS特有のCORSエラーを回避するための設定
+    })
+    .then(() => {
+      // 成功時の処理
+      document.getElementById('form-content').style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+      window.scrollTo({ top: document.getElementById('entry').offsetTop - 80, behavior: 'smooth' });
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert('送信中にエラーが発生しました。時間をおいて再度お試しください。');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'エントリーする →';
+    });
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
